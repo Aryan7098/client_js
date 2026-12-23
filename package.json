@@ -48,15 +48,11 @@
 		"lint-staged": "^16.2.7",
 		"nock": "^13.0.5",
 		"prettier": "3.9.6",
-		"typescript": "^7.0.2",
-		"typescript-eslint": "^8.35.0"
+		"typescript": "^7.0.2"
 	},
 	"dependencies": {
 		"@opentelemetry/api": "^1.4.0",
 		"tdigest": "^0.1.1"
-	},
-	"overrides": {
-		"typescript": "^7.0.2"
 	},
 	"types": "./index.d.ts",
 	"jest": {
