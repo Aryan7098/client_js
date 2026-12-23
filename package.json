@@ -56,7 +56,7 @@
 		"tdigest": "^0.1.1"
 	},
 	"overrides": {
-		"typescript": "$typescript"
+		"typescript": "^7.0.2"
 	},
 	"types": "./index.d.ts",
 	"jest": {
