@@ -1,13 +1,14 @@
 import eslint from '@eslint/js';
-import { globalIgnores } from 'eslint/config';
+import { defineConfig, globalIgnores } from 'eslint/config';
 import jsdoc from 'eslint-plugin-jsdoc';
 import nodePlugin from 'eslint-plugin-n';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import globals from 'globals';
-import tseslint from 'typescript-eslint';
 
-export default tseslint.config(
-	globalIgnores(['**/coverage/']),
+// TypeScript files are type-checked by `npm run compile-typescript`;
+// typescript-eslint does not support TypeScript 7 yet.
+export default defineConfig(
+	globalIgnores(['**/coverage/', '**/*.ts']),
 	eslint.configs.recommended,
 	nodePlugin.configs['flat/recommended-script'],
 	eslintPluginPrettierRecommended,
@@ -100,25 +101,6 @@ export default tseslint.config(
 
 		rules: {
 			'no-console': 'off',
-		},
-	},
-	{
-		files: ['**/*.ts'],
-
-		extends: [tseslint.configs.recommended],
-
-		rules: {
-			'no-shadow': 'off',
-			'@typescript-eslint/no-shadow': 'warn',
-			'n/no-unsupported-features/es-syntax': 'off',
-		},
-	},
-	{
-		files: ['**/*.d.ts'],
-
-		rules: {
-			'@typescript-eslint/no-explicit-any': 'off',
-			'@typescript-eslint/no-unused-vars': 'off',
 		},
 	},
 	{
